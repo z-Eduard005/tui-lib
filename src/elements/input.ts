@@ -1,6 +1,10 @@
 import type UI from "../main"
 import type { InputOptions } from "../types"
 
+const IS_WIN = process.platform === "win32"
+const BACKSPACE_CHAR = IS_WIN ? "\x08" : "\x7f"
+const BACKSPACE_WORD = IS_WIN ? "\x7f" : "\x08"
+
 export function inputElement(
   this: UI,
   layoutOptions?: InputOptions
@@ -108,7 +112,7 @@ export function inputElement(
         resolve({ value, cancelled: false });
         return;
       }
-      if (key === "\x7f") {
+      if (key === BACKSPACE_CHAR) {
         if (cursorPos > 0) {
           value = value.slice(0, cursorPos - 1) + value.slice(cursorPos);
           cursorPos--;
@@ -116,7 +120,7 @@ export function inputElement(
         }
         return;
       }
-      if (key === "\x08" || key === "\x1b[127;5u" || key === "\x1b[127;5~") {
+      if (key === BACKSPACE_WORD || key === "\x1b[127;5u" || key === "\x1b[127;5~") {
         let end = cursorPos;
         while (end > 0 && !isWordChar(value[end - 1]!)) end--;
         while (end > 0 && isWordChar(value[end - 1]!)) end--;
