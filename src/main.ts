@@ -133,6 +133,7 @@ export default class UI {
     }
     if (this.altScreen) {
       try {
+        process.stdout.write(" "); // WINDOWS-WORKAROUND: need to touch the console
         process.stdout.removeAllListeners("resize");
         process.stdin.removeAllListeners("data");
         process.stdin.setRawMode(false);
