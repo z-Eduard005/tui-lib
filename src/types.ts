@@ -19,6 +19,7 @@ export type ListOptions = LayoutOptions & {
   resolveOn?: () => Promise<string | null | undefined>
   defaultValue?: number
   lockable?: boolean
+  searchApearAt?: number
   footerText?: string | { label: string; center?: boolean }
 }
 

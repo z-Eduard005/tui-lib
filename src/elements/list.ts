@@ -18,7 +18,7 @@ export function listElement(
     const MAX_VISIBLE = 10;
     let keyHandler: (key: string) => void = () => { };
     const getPool = () => filter ? items.filter(i => i.label.toLowerCase().includes(filter.toLowerCase())) : items;
-    const searchable = items.length > 6;
+    const searchable = items.length >= (layoutOptions?.searchApearAt ?? 7);
 
     const draw = () => {
       const LIST_WIDTH = 50;
